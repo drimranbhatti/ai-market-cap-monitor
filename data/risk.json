@@ -1,0 +1,14 @@
+{
+  "conditional_risk": {
+    "garch_volatility": 0.4791837971468081,
+    "gjr_volatility": 0.5643371960255724,
+    "gjr_leverage": 0.18637617181597116,
+    "egarch_volatility": 0.4868292351457644,
+    "egarch_leverage": -0.12692324715391895,
+    "low_vol_probability": 0.0064112294651930656,
+    "mid_vol_probability": 0.758118118077029,
+    "high_vol_probability": 0.23547065245788168,
+    "evt_shape": 0.30783129757708194
+  },
+  "drawdown": {}
+}
