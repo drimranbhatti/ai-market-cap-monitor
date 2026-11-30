@@ -1,0 +1,85 @@
+name: Weekly research
+on:
+  schedule:
+    - cron: '0 22 * * 0'
+  workflow_dispatch:
+    inputs:
+      deploy_snapshot:
+        description: Deploy the already verified checked-in site
+        type: boolean
+        default: false
+concurrency:
+  group: publish-market-monitor
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: write
+      issues: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      PATENTSVIEW_API_KEY: ${{ secrets.PATENTSVIEW_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/raw/prices-*
+            data/raw/quoted-cap-*
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+      - run: uv sync --frozen --python 3.11 --extra dev --extra deep
+      - run: uv run --no-sync pytest -q
+      - if: ${{ !inputs.deploy_snapshot }}
+        run: uv run --no-sync ai-monitor
+      - name: Preserve research and issued forecasts
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data reports posts site
+          git diff --cached --quiet || git commit -m "Publish weekly research for $(date -u +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Report failed sources or run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          p=pathlib.Path('data/sources.json')
+          status=json.loads(p.read_text()) if p.exists() else {}
+          failed=[f"- {k} ({v['status']})" for k,v in status.items() if v['status']!='ok']
+          if failed or os.environ['RESULT']!='success':
+              title='Weekly research source and run status'
+              body='Run '+os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID']+'\n\n'+'\n'.join(failed)
+              issues=json.loads(subprocess.check_output(['gh','issue','list','--state','open','--search',title,'--json','title,number']))
+              number=next((x['number'] for x in issues if x['title']==title),None)
+              cmd=['gh','issue','comment',str(number)] if number else ['gh','issue','create','--title',title]
+              subprocess.run(cmd+['--body-file','-'],input=body,text=True,check=True)
+          PY
+  deploy:
+    needs: research
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: publish
