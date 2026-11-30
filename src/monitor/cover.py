@@ -10,7 +10,7 @@ import pandas as pd
 from monitor.sources import CONFIG, get, snapshot
 
 
-def extract(data):
+def extract(data, ticker=None):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", XMLParsedAsHTMLWarning)
         doc = BeautifulSoup(data, "html.parser")
@@ -24,6 +24,15 @@ def extract(data):
         key = (instant.text, member.text if member else "")
         rows[key] = float(node.get_text(strip=True).replace(",", "")) * 10 ** int(node.get("scale", 0))
     if not rows:
+        cover = " ".join(" ".join(doc.stripped_strings).split())[:12000]
+        if ticker == "META":
+            pairs = re.findall(r"([0-9]{1,3}(?:,[0-9]{3}){2,}) shares outstanding as of ([A-Za-z]+ [0-9]{1,2}, [0-9]{4})",cover,re.I)
+            if len(pairs)==2 and pairs[0][1]==pairs[1][1]:
+                return {"end":str(pd.Timestamp(pairs[0][1]).date()),"val":sum(int(n.replace(",","")) for n,_ in pairs)}
+        if ticker == "TSM":
+            match=re.search(r"As of ([A-Za-z]+ [0-9]{1,2}, [0-9]{4}), ([0-9,]+) Common Shares.{0,80}were outstanding",cover,re.I)
+            if match:
+                return {"end":str(pd.Timestamp(match[1]).date()),"val":int(match[2].replace(",",""))}
         return None
     day = max(k[0] for k in rows)
     shares = rows.get((day, ""), sum(v for (d, _), v in rows.items() if d == day))
@@ -41,17 +50,17 @@ def covers(ticker):
         out = []
         for filings in blocks:
             for row in pd.DataFrame(filings).to_dict("records"):
-                if row["form"] not in ("10-Q", "10-K") or row["filingDate"] < CONFIG["history_start"]:
+                if row["form"] not in ("10-Q", "10-K", "20-F") or row["filingDate"] < CONFIG["history_start"]:
                     continue
                 acc = row["accessionNumber"].replace("-", "")
                 url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{row['primaryDocument']}"
                 # Compact parsed filing observations retain accession-level provenance.
-                obs = extract(get(url))
+                obs = extract(get(url),ticker)
                 if obs:
                     out.append(dict(obs, filed=row["filingDate"], form=row["form"], accn=acc))
                 time.sleep(.22)
         if not out:
             raise ValueError("No tagged cover pages")
         return json.dumps(out).encode()
-    data = snapshot("cover-" + ticker, collect, json.loads)
+    data = snapshot("cover-v2-" + ticker, collect, json.loads)
     return json.loads(data) if data else []

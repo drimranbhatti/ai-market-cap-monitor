@@ -3,6 +3,7 @@ import pandas as pd
 
 from factors import distress, fundamentals, market, quality, valuation, working_capital
 from monitor.cover import covers
+from monitor.shares import normalize, predecessors
 from monitor.filings import facts_frame, selection
 from monitor.sources import CONFIG, ROOT, TODAY
 
@@ -22,10 +23,11 @@ def build(prices, filings):
         for tag in ("CommonStockSharesOutstanding","EntityCommonStockSharesOutstanding"):
             for ns in facts.values():
                 rows.extend(ns.get(tag,{}).get("units",{}).get("shares",[]))
-        if ticker in ("META","CRWV"):
+        rows.extend(predecessors(ticker))
+        if ticker in ("META","CRWV","TSM"):
             rows.extend(covers(ticker))
         splits=d.split[d.split.ne(1)]
-        adjusted=[dict(r,val=r["val"]*splits.loc[splits.index>pd.Timestamp(r["end"])].prod()/ratio) for r in rows]
+        adjusted=normalize(rows,splits,ratio)
         shares, shares_known=selection(adjusted,dates,shares=True)
         close=d.close.resample("W-FRI").last().reindex(dates)
         cap=shares*close
