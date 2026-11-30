@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-market-cap-monitor"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["pandas>=2.2,<3", "numpy<3", "scipy", "requests", "pyyaml", "pyarrow", "scikit-learn", "statsmodels", "matplotlib", "yfinance", "lightgbm", "threadpoolctl", "plotly", "arch", "hmmlearn"]
+
+[project.optional-dependencies]
+dev = ["ruff", "pytest"]
+deep = ["torch"]
+
+[project.scripts]
+ai-monitor = "monitor.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

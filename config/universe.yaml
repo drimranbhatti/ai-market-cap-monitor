@@ -1,0 +1,23 @@
+# ticker: [SEC CIK, sector, common shares per US-listed unit]
+firms:
+  NVDA: [1045810, semiconductors, 1]
+  MSFT: [789019, software, 1]
+  GOOGL: [1652044, platforms, 1]
+  META: [1326801, platforms, 1]
+  AMZN: [1018724, platforms, 1]
+  AVGO: [1730168, semiconductors, 1]
+  AMD: [2488, semiconductors, 1]
+  TSM: [1046179, semiconductors, 5]
+  ASML: [937966, semiconductors, 1]
+  ORCL: [1341439, software, 1]
+  PLTR: [1321655, software, 1]
+  ARM: [1973239, semiconductors, 1]
+  MU: [723125, semiconductors, 1]
+  SMCI: [1375365, hardware, 1]
+  CRWV: [1769628, infrastructure, 1]
+etfs: [SMH, SOXX, BOTZ, AIQ, QQQ, SPY, TLT, GLD, USO]
+horizons: [4, 13, 26]
+history_start: '2012-01-01'
+backtest_start: '2015-01-01'
+min_listing_weeks: 52
+seed: 42
