@@ -73,16 +73,20 @@ def snapshot(name, fetch, validate):
         STATUS[name] = {"retrieved": TODAY, "status": "ok"}
         return data
     except Exception as exc:
-        # URLs may contain API keys. Record exception class only.
+        # Never persist response URLs or request parameters because they can contain keys.
+        status_code = getattr(getattr(exc, "response", None), "status_code", None)
+        error = {"error": type(exc).__name__}
+        if status_code is not None:
+            error["http_status"] = status_code
         for old in sorted(folder.glob("*.gz"), reverse=True):
             try:
                 data = gzip.decompress(old.read_bytes())
                 validate(data)
             except Exception:
                 continue
-            STATUS[name] = {"retrieved": old.stem, "status": "cached", "error": type(exc).__name__}
+            STATUS[name] = {"retrieved": old.stem, "status": "cached", **error}
             return data
-        STATUS[name] = {"retrieved": None, "status": "unavailable", "error": type(exc).__name__}
+        STATUS[name] = {"retrieved": None, "status": "unavailable", **error}
         return None
 
 
