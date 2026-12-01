@@ -1,12 +1,12 @@
 {
-  "dcc_SPY": 0.8989920274361675,
-  "t_copula_tail_dependence": 0.4636300006819909,
+  "dcc_SPY": 0.898992224213618,
+  "t_copula_tail_dependence": 0.46363264082560873,
   "forbes_rigobon_p": 0.28680316578307263,
-  "dcc_TLT": -0.009725698929534413,
+  "dcc_TLT": -0.009725613511308738,
   "total_spillover_pct": 75.49262810464292,
-  "basket_received_pct": 88.87564990587352,
+  "basket_received_pct": 88.87564990587354,
   "basket_transmitted_pct": 111.06254015738564,
-  "basket_net_pct": 22.186890251512114,
+  "basket_net_pct": 22.186890251512093,
   "historical_var_95": 0.05983702977435037,
   "historical_es_95": 0.08766767686533623,
   "historical_tests_95": {

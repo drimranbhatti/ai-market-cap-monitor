@@ -1,13 +1,13 @@
 {
   "conditional_risk": {
-    "garch_volatility": 0.479183891976779,
-    "gjr_volatility": 0.5643376335858694,
-    "gjr_leverage": 0.18637654250813374,
-    "egarch_volatility": 0.48682920304009286,
-    "egarch_leverage": -0.1269232817356803,
-    "low_vol_probability": 0.0064112294651930656,
-    "mid_vol_probability": 0.758118118077029,
-    "high_vol_probability": 0.23547065245788168,
+    "garch_volatility": 0.4791836866327962,
+    "gjr_volatility": 0.5643374554368291,
+    "gjr_leverage": 0.1863763982972979,
+    "egarch_volatility": 0.4868292537909209,
+    "egarch_leverage": -0.1269232472942101,
+    "low_vol_probability": 0.0064112294651901495,
+    "mid_vol_probability": 0.7581181180768566,
+    "high_vol_probability": 0.2354706524578817,
     "evt_shape": 0.30783129757708194
   },
   "drawdown": {}
