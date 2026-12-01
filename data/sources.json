@@ -158,122 +158,146 @@
   "fred-DFF": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS1MO": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS3MO": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS6MO": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS1": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS2": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS3": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS5": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS7": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS10": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS20": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DGS30": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-T10Y2Y": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-T10Y3M": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DFII10": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-BAMLH0A0HYM2": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-BAMLC0A0CM": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-NFCI": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-M2SL": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-VIXCLS": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-VXNCLS": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-DTWEXBGS": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-GDP": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fred-BOGZ1LM883164115Q": {
     "retrieved": null,
     "status": "unavailable",
-    "error": "HTTPError"
+    "error": "HTTPError",
+    "http_status": 400
   },
   "fed-equity-vintages": {
     "retrieved": "2026-12-01",
