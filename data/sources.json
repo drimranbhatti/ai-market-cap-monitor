@@ -246,28 +246,20 @@
     "http_status": 400
   },
   "fred-BAMLH0A0HYM2": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fred-BAMLC0A0CM": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fred-NFCI": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fred-M2SL": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fred-VIXCLS": {
     "retrieved": null,
@@ -282,22 +274,16 @@
     "http_status": 400
   },
   "fred-DTWEXBGS": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fred-GDP": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fred-BOGZ1LM883164115Q": {
-    "retrieved": null,
-    "status": "unavailable",
-    "error": "HTTPError",
-    "http_status": 400
+    "retrieved": "2026-12-01",
+    "status": "ok"
   },
   "fed-equity-vintages": {
     "retrieved": "2026-12-01",
