@@ -23,6 +23,12 @@ def hf_downloads():
     return response.json()["downloads"]
 
 
+def require_gdelt(value):
+    if value is None:
+        raise ValueError("GDELT returned an empty timeline")
+    return value
+
+
 def collect():
     day = pd.Timestamp(TODAY)
     start = (day - pd.Timedelta(days=7)).strftime("%Y%m%d")
@@ -42,15 +48,21 @@ def collect():
         return {"value": float(us.AI_share_postings), "period": us.date}
 
     def gdelt(mode):
-        data = json.loads(
+        payload = json.loads(
             get(
                 "https://api.gdeltproject.org/api/v2/doc/doc",
-                query='("artificial intelligence" OR "AI bubble")',
+                query='"artificial intelligence" OR "machine learning"',
                 mode=mode,
                 format="json",
                 timespan="7d",
             )
-        )["timeline"][0]["data"]
+        )
+        timeline = payload.get("timeline") or []
+        if not timeline:
+            return None
+        data = timeline[0].get("data") or []
+        if not data:
+            return None
         return sum(r["value"] for r in data) / len(data)
 
     def trends():
@@ -85,8 +97,8 @@ def collect():
         "hf-downloads-bert": lambda: hf_downloads(),
         "arxiv-papers": papers,
         "indeed-us-ai-share": indeed,
-        "gdelt-volume": lambda: gdelt("timelinevol"),
-        "gdelt-tone": lambda: gdelt("timelinetone"),
+        "gdelt-volume": lambda: require_gdelt(gdelt("timelinevol")),
+        "gdelt-tone": lambda: require_gdelt(gdelt("timelinetone")),
         "google-trends": trends,
         "patentsview": patents,
     }
