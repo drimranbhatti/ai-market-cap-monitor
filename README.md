@@ -52,7 +52,7 @@ Add secrets under **Repository → Settings → Secrets and variables → Action
 | --- | --- |
 | `FRED` | Mapped by the weekly workflow to `FRED_API_KEY` for vintage-history requests. |
 | `PATENTSVIEW_API_KEY` | Also read by the current weekly research workflow for PatentsView. It is not in the requested list, but configure it if you want to enable that feed. |
-| `HF_TOKEN` | Used to publish the static dashboard and authenticate Hugging Face API calls. |
+| `HF_TOKEN` | Needs write access to the configured Space. Used for Hub API calls and static dashboard publication. |
 | `GEMINI_API_KEY` | Stored in GitHub Actions. The current research pipeline does not require it. |
 
 The current workflow maps `FRED` to the source client variable `FRED_API_KEY`, and maps `HF_TOKEN` to Hugging Face publication. PatentsView uses `PATENTSVIEW_API_KEY` if configured. Gemini is not needed for the scheduled research run.

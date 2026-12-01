@@ -50,7 +50,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Publish weekly research for $(date -u +%F)"
           git push
       - name: Publish static dashboard to Hugging Face
+        id: publish_hf
         if: ${{ env.HF_TOKEN != '' }}
+        continue-on-error: true
         run: uv run --no-sync python -m monitor.publish_hf
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -60,12 +62,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ job.status }}
+          HF_RESULT: ${{ steps.publish_hf.outcome }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib, subprocess
           p=pathlib.Path('data/sources.json')
           status=json.loads(p.read_text()) if p.exists() else {}
           failed=[f"- {k} ({v['status']})" for k,v in status.items() if v['status']!='ok']
+          if os.environ.get('HF_RESULT')=='failure': failed.append('- Hugging Face publication failed. Check token write access and Space namespace.')
           if failed or os.environ['RESULT']!='success':
               title='Weekly research source and run status'
               body='Run '+os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID']+'\n\n'+'\n'.join(failed)

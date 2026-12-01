@@ -15,7 +15,16 @@ def publish():
         return
     repo_id = os.getenv("HF_SPACE_ID", "drimranbhatti/ai-market-cap-monitor")
     api = HfApi(token=token)
-    api.create_repo(repo_id=repo_id, repo_type="space", space_sdk="static", exist_ok=True)
+    identity = api.whoami()
+    logging.info("Authenticated to Hugging Face as %s", identity.get("name", "unknown"))
+    try:
+        api.repo_info(repo_id=repo_id, repo_type="space")
+    except Exception as exc:
+        from huggingface_hub.errors import RepositoryNotFoundError
+
+        if not isinstance(exc, RepositoryNotFoundError):
+            raise
+        api.create_repo(repo_id=repo_id, repo_type="space", space_sdk="static", exist_ok=True)
     api.upload_folder(
         repo_id=repo_id,
         repo_type="space",
