@@ -9,11 +9,13 @@ from threadpoolctl import threadpool_limits
 
 from models.core import (
     ARIMA,
+    ARIMAX,
     ETS,
     Drift,
     ElasticNetModel,
     Fold,
     GradientBoosting,
+    MacroVAR,
     QuantileForest,
     RandomWalk,
     SeasonalNaive,
@@ -27,6 +29,8 @@ MODELS = [
     Drift,
     SeasonalNaive,
     ARIMA,
+    ARIMAX,
+    MacroVAR,
     ETS,
     ElasticNetModel,
     GradientBoosting,
@@ -38,7 +42,7 @@ MODELS = [
 ]
 
 
-def transform(x, y, now):
+def transform(x, y, now, return_columns=False):
     # Fold-local robust scaling, correlation pruning and temporally stable relevance.
     import warnings
 
@@ -79,6 +83,8 @@ def transform(x, y, now):
             keep.append(j)
         if len(keep) >= 20:
             break
+    if return_columns:
+        return a[:, keep], z[keep], keep
     return a[:, keep], z[keep]
 
 
@@ -98,10 +104,20 @@ def features(basket, panel):
     )
 
 
-def run_backtest(basket, panel, models=MODELS, target="capitalization"):
+def run_backtest(
+    basket, panel, models=MODELS, target="capitalization", exclude=None, start=None, contributions=None
+):
     levels = np.log(basket.cap.to_numpy())
     dates = basket.index
-    x = features(basket, panel).to_numpy()
+    feature_table = features(basket, panel)
+    if exclude:
+        feature_table = feature_table.loc[:, ~feature_table.columns.str.startswith(exclude + "__")]
+    x = feature_table.to_numpy()
+    driver = (
+        np.log(basket["K__BOGZ1LM883164115Q"]).diff().to_numpy()[:, None]
+        if "K__BOGZ1LM883164115Q" in basket
+        else None
+    )
     rows = []
     with threadpool_limits(limits=1):
         for h in CONFIG["horizons"]:
@@ -109,13 +125,15 @@ def run_backtest(basket, panel, models=MODELS, target="capitalization"):
             labels = np.full(len(levels), np.nan)
             labels[:-h] = levels[h:] - levels[:-h]
             for i in range(h, len(levels)):
-                if dates[i] < pd.Timestamp(CONFIG["backtest_start"]) or not np.isfinite(levels[i]):
+                if dates[i] < pd.Timestamp(start or CONFIG["backtest_start"]) or not np.isfinite(levels[i]):
                     continue
                 valid = np.flatnonzero(np.isfinite(labels[: i - h + 1]))
                 if len(valid) < 32:
                     continue
-                a, now = transform(x[valid], labels[valid], x[i])
+                a, now, columns = transform(x[valid], labels[valid], x[i], return_columns=True)
+                explanations = {}
                 f = Fold(levels[: i + 1], a, labels[valid], now, h)
+                f.macro = driver[: i + 1] if driver is not None and exclude != "K" else None
                 predictions = {}
                 past = {}
                 for cls in models:
@@ -124,6 +142,11 @@ def run_backtest(basket, panel, models=MODELS, target="capitalization"):
                     if not np.isfinite(point):
                         continue
                     name = cls.__name__
+                    if i == len(levels) - 1 and contributions is not None:
+                        from monitor.explain import attribute
+
+                        explanations[name] = attribute(model, f, feature_table.columns[columns], point)
+
                     matured = [(j, err) for j, err in history[name] if i - 52 < j + h <= i]
                     residuals = np.array([err for _, err in matured])
                     if isinstance(model, QuantileForest):
@@ -155,6 +178,33 @@ def run_backtest(basket, panel, models=MODELS, target="capitalization"):
                     if winners
                     else {"RandomWalk": 1.0}
                 )
+                if i == len(levels) - 1 and contributions is not None:
+                    for name, w in weights.items():
+                        for family, impact in explanations[name].items():
+                            contributions.append(
+                                dict(
+                                    origin=dates[i],
+                                    target=target,
+                                    horizon=h,
+                                    model=name,
+                                    family=family,
+                                    weight=w,
+                                    log_return_contribution=w * impact,
+                                )
+                            )
+                    if "XGBoost" in explanations:
+                        for family, impact in explanations["XGBoost"].items():
+                            contributions.append(
+                                dict(
+                                    origin=dates[i],
+                                    target=target,
+                                    horizon=h,
+                                    model="XGBoost TreeSHAP",
+                                    family=family,
+                                    weight=1,
+                                    log_return_contribution=impact,
+                                )
+                            )
                 predictions["Ensemble"] = (
                     sum(w * predictions[k][0] for k, w in weights.items()),
                     sum(w * predictions[k][1] for k, w in weights.items()),

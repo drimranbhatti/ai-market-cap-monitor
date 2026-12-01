@@ -23,8 +23,9 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       MPLBACKEND: Agg
-      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED }}
       PATENTSVIEW_API_KEY: ${{ secrets.PATENTSVIEW_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -48,6 +49,9 @@ jobs:
           git add data reports posts site
           git diff --cached --quiet || git commit -m "Publish weekly research for $(date -u +%F)"
           git push
+      - name: Publish static dashboard to Hugging Face
+        if: ${{ env.HF_TOKEN != '' }}
+        run: uv run --no-sync python -m monitor.publish_hf
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

@@ -6,6 +6,7 @@ import pandas as pd
 
 from factors import adoption, decomposition, macro, risk
 from factors.efficiency import efficiency
+from monitor import supplements
 from monitor.backtest import run_backtest
 from monitor.bubble import history
 from monitor.checks import check_caps
@@ -65,12 +66,13 @@ def research():
     equity = domestic_equity()
     if not equity.empty:
         m["BOGZ1LM883164115Q"] = equity
-    d = update_panel(build(prices, facts))
+    d = update_panel(supplements.panels(build(prices, facts)))
     b = aggregate(d)
     checks = check_caps(d)
     pd.DataFrame(checks).to_csv(ROOT / "data/cap_validation.csv", index=False)
     adoption.collect()
     b = b.join(macro.compute(b.index, m)).join(activity(b.index))
+    b = supplements.market(b, d, prices)
     returns = pd.DataFrame(
         {t: np.log(prices[t].close.resample("W-FRI").last()).diff() for t in CONFIG["firms"] if t in prices}
     )
@@ -82,7 +84,9 @@ def research():
     info = {"conditional_risk": risk.diagnostics(b, prices), "drawdown": probabilities(b)}
     (ROOT / "data/risk.json").write_text(json.dumps(info, indent=2))
     history(b).to_csv(ROOT / "data/bubble_history.csv")
-    forecasts = run_backtest(b, d)
+    contributions = []
+    forecasts = run_backtest(b, d, contributions=contributions)
+    pd.DataFrame(contributions).to_csv(ROOT / "data/forecasts/contributions.csv", index=False)
     rets = forecasts.copy()
     rets["target"] = "log_return"
     for c in ("point", "q10", "q50", "q90", "actual"):
@@ -101,4 +105,7 @@ def research():
     result = pd.concat(all_rows, ignore_index=True)
     result.to_parquet(ROOT / "data/forecasts/backtest.parquet", index=False)
     leaderboard(result).to_csv(ROOT / "data/forecasts/leaderboard.csv", index=False)
+    from monitor.explain import ablation
+
+    ablation(b, d, result)
     return result

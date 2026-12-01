@@ -15,6 +15,7 @@ class Fold:
     y: np.ndarray
     now: np.ndarray
     horizon: int
+    macro: np.ndarray | None = None
 
 
 class RandomWalk:
@@ -123,3 +124,45 @@ class XGBoost(Regression):
         return XGBRegressor(
             n_estimators=28, max_depth=2, learning_rate=0.07, reg_lambda=3, n_jobs=1, random_state=42
         )
+
+
+class MacroVAR(RandomWalk):
+    """Conditional VAR(1) for weekly capitalization growth and macro changes."""
+
+    def predict(self):
+        f = self.fold
+        if f.macro is None:
+            return np.nan
+        data = np.column_stack([np.diff(f.levels, prepend=np.nan), f.macro])
+        x, y = data[:-1], data[1:]
+        good = np.isfinite(x).all(1) & np.isfinite(y).all(1)
+        if good.sum() < 32 or not np.isfinite(data[-1]).all():
+            return np.nan
+        coef = np.linalg.lstsq(np.column_stack([np.ones(good.sum()), x[good]]), y[good], rcond=None)[0]
+        value = data[-1]
+        total = 0.0
+        for _ in range(f.horizon):
+            value = np.r_[1.0, value] @ coef
+            total += value[0]
+        return total
+
+
+class ARIMAX(RandomWalk):
+    """ARIMA(1,1,0) with a lagged macro change and a constant future macro path."""
+
+    def predict(self):
+        f = self.fold
+        if f.macro is None:
+            return np.nan
+        r = np.diff(f.levels, prepend=np.nan)
+        x = np.column_stack([np.ones(len(r) - 1), r[:-1], f.macro[:-1]])
+        good = np.isfinite(x).all(1) & np.isfinite(r[1:])
+        if good.sum() < 32 or not np.isfinite(r[-1]) or not np.isfinite(f.macro[-1]).all():
+            return np.nan
+        coef = np.linalg.lstsq(x[good], r[1:][good], rcond=None)[0]
+        value = r[-1]
+        total = 0.0
+        for h in range(f.horizon):
+            value = coef[0] + coef[1] * value + (coef[2:] @ f.macro[-1] if h == 0 else 0)
+            total += value
+        return total

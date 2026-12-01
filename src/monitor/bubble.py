@@ -5,7 +5,7 @@ from factors.risk import lppls
 
 DESCRIPTIONS = {
     "Valuation": "A high price-to-sales percentile means investors pay more per dollar of sales than in earlier weeks.",
-    "Concentration": "This component measures how much of the S&P 500 is held in its five largest issuers.",
+    "Concentration": "A high historical percentile means the basket is increasingly concentrated in fewer company weights.",
     "Momentum and breadth": "Rapid price gains alongside widespread participation raise this component.",
     "LPPLS confidence": "This is the fraction of trailing windows that meet the specified accelerating-price fit conditions.",
     "Credit and rates": "Tight high-yield spreads and low real rates indicate easier financing.",
@@ -21,6 +21,7 @@ def percentile(s):
 def history(b):
     out = pd.DataFrame(index=b.index, columns=DESCRIPTIONS, dtype=float)
     out["Valuation"] = percentile(b.B__price_sales)
+    out["Concentration"] = percentile(b.A__hhi)
     out["Momentum and breadth"] = (percentile(b.A__momentum_13w) + 100 * b.A__breadth_above_200d) / 2
     logs = np.log(b.cap).to_numpy()
     out["LPPLS confidence"] = [

@@ -70,7 +70,7 @@ def export():
     driver = ", ".join(f"{name.lower()} ({v:.0f}/100)" for name, v in drivers.items())
     risk_text = f"The partial bubble indicator was {part_label}, with {components} of seven components available. The highest readings were {driver}."
     lead = " ".join(
-        f"At {r.horizon} weeks, {r.model} had {r.vs_rw:.3f} times the random walk’s mean absolute error over {r.n} matched forecasts."
+        f"At {r.horizon} weeks, {r.model} had {r.vs_rw:.3f} times the random walk’s mean absolute error over {r.n} matched forecasts. The 80% interval covered {r.coverage:.0%} of outcomes."
         for r in winners.itertuples()
     )
     compared = winners[winners.vs_rw < 1 - 1e-8]
@@ -150,6 +150,21 @@ def export():
     histfig = go.Figure(go.Scatter(x=risk.index, y=risk.partial_score, name="Available-input score"))
     fam = z.iloc[-1].groupby(lambda k: k.split("__")[0]).median().dropna()
     heat = go.Figure(go.Heatmap(z=[fam.values], x=fam.index, y=["Family"], colorscale="RdBu", zmid=0))
+    contribution_file = ROOT / "data/forecasts/contributions.csv"
+    if contribution_file.exists():
+        impacts = pd.read_csv(contribution_file)
+        impacts = (
+            impacts[impacts.model.eq("XGBoost TreeSHAP")].groupby("family").log_return_contribution.sum()
+        )
+        if not impacts.empty:
+            heat = go.Figure(
+                go.Bar(
+                    x=impacts.index,
+                    y=impacts.values,
+                    marker_color=["#a04437" if value < 0 else "#236e60" for value in impacts],
+                )
+            )
+            heat.update_layout(yaxis_title="Contribution to forecast log return")
     denom = last.get("K__BOGZ1LM883164115Q", np.nan) * 1e6
     share = f"{last.cap / denom:.1%}" if np.isfinite(denom) else "Unavailable"
     rendered = (

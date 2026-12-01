@@ -122,6 +122,12 @@ def fetch_all():
         raw = snapshot("prices-" + ticker, lambda: yahoo_prices(ticker), parse_chart)
         if raw:
             prices[ticker] = parse_chart(raw)
+        if STATUS["prices-" + ticker]["status"] != "ok":
+            from monitor.quote_fallback import supplement
+
+            merged = supplement(ticker, prices.get(ticker))
+            if merged is not None:
+                prices[ticker] = merged
         if ticker in CONFIG["firms"]:
             cik = CONFIG["firms"][ticker][0]
             raw = snapshot(

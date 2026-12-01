@@ -12,7 +12,7 @@ This is descriptive research, not investment advice. Forecasts are not guarantee
 - Dated source-status records, research reports, charts, and publication metadata.
 - A static report site published through GitHub Pages.
 
-The repository currently configures GitHub Pages publication. Although Hugging Face publication is part of the project direction, a Hugging Face publishing step is not yet configured in the weekly workflow; setting an HF token alone will not enable it.
+The weekly workflow publishes the static dashboard to GitHub Pages and, when `HF_TOKEN` is configured, synchronizes the same self-contained site to the public static Hugging Face Space `drimranbhatti/ai-market-cap-monitor`.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Install the locked project dependencies, including development/test and deep-lea
 uv sync --frozen --python 3.11 --extra dev --extra deep
 ```
 
-The repository's GitHub Actions Tests workflow runs this same frozen sync command. The latest run for the project-specification commit completed successfully: [Tests workflow](https://github.com/drimranbhatti/ai-market-cap-monitor/actions/runs/46551816387). No `pyproject.toml` correction was indicated by that install check.
+The repository's GitHub Actions Tests workflow runs this same frozen sync command. The last clean CI run passed before the current changes. The latest local run after these changes passed Ruff and all 13 pytest checks.
 
 ## Run locally
 
@@ -50,12 +50,12 @@ Add secrets under **Repository → Settings → Secrets and variables → Action
 
 | Secret name | Use and current status |
 | --- | --- |
-| `FRED_API_KEY` | Used by the weekly research workflow for vintage-history requests to FRED. Configure this for fresh FRED retrieval; missing/unusable credentials can result in unavailable sources or a dated-cache fallback. |
+| `FRED` | Mapped by the weekly workflow to `FRED_API_KEY` for vintage-history requests. |
 | `PATENTSVIEW_API_KEY` | Also read by the current weekly research workflow for PatentsView. It is not in the requested list, but configure it if you want to enable that feed. |
-| `HF_TOKEN` | Requested for a future Hugging Face publication integration. The current workflow does not consume this secret or publish to Hugging Face. |
-| `GEMII_API_KEY` | Requested name, but no current code or workflow consumes it. Confirm the spelling and intended integration before creating it; if this was meant to be a Gemini API key, `GEMINI_API_KEY` is a more likely spelling, but neither name is currently used by this project. |
+| `HF_TOKEN` | Used to publish the static dashboard and authenticate Hugging Face API calls. |
+| `GEMINI_API_KEY` | Stored in GitHub Actions. The current research pipeline does not require it. |
 
-The current weekly workflow references `FRED_API_KEY` and `PATENTSVIEW_API_KEY`. Public feeds that need no credentials are fetched without a token. A missing optional integration secret does not create an integration that is not implemented.
+The current workflow maps `FRED` to the source client variable `FRED_API_KEY`, and maps `HF_TOKEN` to Hugging Face publication. PatentsView uses `PATENTSVIEW_API_KEY` if configured. Gemini is not needed for the scheduled research run.
 
 ## Configuration and data handling
 

@@ -1,7 +1,16 @@
 import numpy as np
 import pandas as pd
 
-from factors import distress, fundamentals, market, quality, valuation, working_capital
+from factors import (
+    distress,
+    extra_financials,
+    fundamentals,
+    governance,
+    market,
+    quality,
+    valuation,
+    working_capital,
+)
 from monitor.cover import covers
 from monitor.filings import facts_frame, selection
 from monitor.shares import normalize, predecessors
@@ -65,6 +74,16 @@ def build(prices, filings):
         frame["shares"] = shares / pd.Series(
             [splits.loc[splits.index > day].prod() for day in dates], index=dates
         )
+        frame["financial_year"] = year
+        frame["price_return_52w"] = close.pct_change(52, fill_method=None)
+        lag = lambda series: fundamentals.prior(series, year)
+        frame = governance.apply(frame, fin, cap, lag)
+        frame["F__issuance_52w"] = shares.pct_change(52, fill_method=None)
+        extended = extra_financials.compute(fin, year, lag)
+        frame["C__profit_persistence"] = extended.profit_persistence
+        frame["E__ohlson_nominal_proxy"] = extended.ohlson_nominal_proxy
+        # Structural distance is solved at the current origin; historical folds use the proxy.
+        frame["default_barrier"] = fin.debt_st + 0.5 * fin.debt_lt
         for key in (
             "assets",
             "capex",

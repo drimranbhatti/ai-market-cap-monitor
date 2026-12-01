@@ -24,6 +24,10 @@ dependencies = [
     "hmmlearn",
     "pytrends>=4.9.2",
     "xgboost>=3.2.0",
+    "openpyxl>=3.1.5",
+    "linearmodels>=7.1",
+    "exchange-calendars>=4.13.4",
+    "huggingface-hub>=2.5.0",
 ]
 
 [project.optional-dependencies]

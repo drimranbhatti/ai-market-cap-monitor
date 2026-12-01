@@ -10,6 +10,19 @@ import pandas as pd
 from monitor.sources import TODAY, get, snapshot
 
 
+def hf_downloads():
+    import os
+
+    from monitor.sources import SESSION
+
+    headers = {"Authorization": f"Bearer {os.environ['HF_TOKEN']}"} if os.getenv("HF_TOKEN") else {}
+    response = SESSION.get(
+        "https://huggingface.co/api/models/google-bert/bert-base-uncased", headers=headers, timeout=(6, 20)
+    )
+    response.raise_for_status()
+    return response.json()["downloads"]
+
+
 def collect():
     day = pd.Timestamp(TODAY)
     start = (day - pd.Timedelta(days=7)).strftime("%Y%m%d")
@@ -69,9 +82,7 @@ def collect():
     methods = {
         "github-stars-transformers": lambda: github("huggingface/transformers"),
         "github-stars-pytorch": lambda: github("pytorch/pytorch"),
-        "hf-downloads-bert": lambda: json.loads(
-            get("https://huggingface.co/api/models/google-bert/bert-base-uncased")
-        )["downloads"],
+        "hf-downloads-bert": lambda: hf_downloads(),
         "arxiv-papers": papers,
         "indeed-us-ai-share": indeed,
         "gdelt-volume": lambda: gdelt("timelinevol"),
