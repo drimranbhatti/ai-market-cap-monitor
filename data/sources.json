@@ -1,158 +1,158 @@
 {
   "prices-NVDA": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-NVDA": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-MSFT": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-MSFT": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-GOOGL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-GOOGL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-META": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-META": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-AMZN": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-AMZN": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-AVGO": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-AVGO": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-AMD": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-AMD": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-TSM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-TSM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-ASML": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-ASML": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-ORCL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-ORCL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-PLTR": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-PLTR": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-ARM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-ARM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-MU": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-MU": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-SMCI": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-SMCI": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-CRWV": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-CRWV": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-SMH": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-SOXX": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-BOTZ": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-AIQ": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-QQQ": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-SPY": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-TLT": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-GLD": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "prices-USO": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-DFF": {
@@ -246,19 +246,19 @@
     "http_status": 400
   },
   "fred-BAMLH0A0HYM2": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-BAMLC0A0CM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-NFCI": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-M2SL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-VIXCLS": {
@@ -274,131 +274,131 @@
     "http_status": 400
   },
   "fred-DTWEXBGS": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-GDP": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fred-BOGZ1LM883164115Q": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "fed-equity-vintages": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-1288776": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "cover-v2-GOOGLE": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "cover-v2-META": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-1441634": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-1649338": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "cover-v2-TSM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "cover-v2-CRWV": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "sec-form4-coverage": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-NVDA": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-MSFT": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-GOOGL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-META": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-AMZN": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-AVGO": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-AMD": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-TSM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-ASML": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-ORCL": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-PLTR": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-ARM": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-MU": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-SMCI": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "quoted-cap-CRWV": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "github-stars-transformers": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "github-stars-pytorch": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "hf-downloads-bert": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "arxiv-papers": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "indeed-us-ai-share": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "gdelt-volume": {
@@ -412,7 +412,7 @@
     "error": "ReadTimeout"
   },
   "google-trends": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "patentsview": {
@@ -421,31 +421,31 @@
     "error": "ConnectionError"
   },
   "github-commits-transformers": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "github-commits-pytorch": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "eia-retail": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "hf-new-models": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "spy-issuer-weights": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "french-F-F_Research_Data_5_Factors_2x3_daily": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   },
   "french-F-F_Momentum_Factor_daily": {
-    "retrieved": "2026-12-01",
+    "retrieved": "2026-12-14",
     "status": "ok"
   }
 }
